@@ -1,0 +1,8 @@
+{
+  "name": "AI Recruit Pro",
+  "description": "Nền tảng tuyển dụng thông minh tích hợp AI dành cho Doanh nghiệp và Ứng viên (Vietnamese Market).",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}
