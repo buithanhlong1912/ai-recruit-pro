@@ -9,6 +9,8 @@ import { ApplicationsModule } from './modules/applications/applications.module';
 import { AiModule } from './modules/ai/ai.module';
 import { InterviewsModule } from './modules/interviews/interviews.module';
 import { AdminModule } from './modules/admin/admin.module';
+import { GraphqlModule } from './graphql/graphql.module';
+import { SupabaseModule } from './supabase/supabase.module';
 
 @Module({
   imports: [
@@ -16,6 +18,8 @@ import { AdminModule } from './modules/admin/admin.module';
       isGlobal: true,
       envFilePath: '.env',
     }),
+    // TypeORM - KEEP during gradual migration
+    // This allows REST API to continue working alongside GraphQL
     TypeOrmModule.forRootAsync({
       imports: [ConfigModule],
       useFactory: (configService: ConfigService) => ({
@@ -31,6 +35,13 @@ import { AdminModule } from './modules/admin/admin.module';
       }),
       inject: [ConfigService],
     }),
+    // NEW: GraphQL Module (runs alongside REST API)
+    // GraphQL endpoint: /graphql
+    // REST endpoints: /api/*
+    GraphqlModule,
+    // NEW: Supabase Module (global, available everywhere)
+    SupabaseModule,
+    // Existing feature modules (keep all for now)
     AuthModule,
     UsersModule,
     JobsModule,

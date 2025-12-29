@@ -1,0 +1,112 @@
+# GraphQL Code Generator Configuration
+#
+# This file configures automatic TypeScript type and React hook generation
+# from your GraphQL queries and mutations.
+#
+# During development, run: npm run generate
+# This will watch for changes and regenerate types automatically
+
+# Schema location - points to your GraphQL API
+schema:
+  - http://localhost:3000/graphql
+    # Add headers if your GraphQL endpoint requires authentication
+    headers:
+      # Uncomment if you need authentication for schema introspection
+      # Authorization: "Bearer YOUR_TOKEN_HERE"
+
+# Documents - where to find GraphQL operations
+documents:
+  - 'src/graphql/**/*.ts'
+  - 'src/**/*.tsx'
+  - 'src/**/*.ts'
+
+# Generate configuration
+generates:
+  # Main generated file with types and hooks
+  src/graphql/generated.ts:
+    plugins:
+      # Generate TypeScript types
+      - typescript
+
+      # Generate TypeScript types for operations (queries/mutations)
+      - typescript-operations
+
+      # Generate React Apollo hooks
+      - typescript-react-apollo
+
+    config:
+      # Enable React hooks generation
+      withHooks: true
+
+      # Apollo Client version
+      reactApolloVersion: 3
+
+      # Use TypeScript enums
+      enumsAsTypes: false
+
+      # Scaler types mapping
+      scalars:
+        # Map GraphQL Date to TypeScript Date
+        Date: Date
+        # Map GraphQL DateTime to TypeScript Date
+        DateTime: Date
+
+      # Naming convention
+      namingConvention:
+        enumValues: keep
+        typeNames: pascalCase
+        transformUnderscore: true
+
+      # Avoid collisions
+      avoidOptionals:
+        field: true
+        inputValue: true
+        object: true
+        defaultValue: true
+
+      # Make generated fields readonly
+      immutableTypes: true
+
+  # Optional: Generate schema introspection file
+  # This is useful for some tools
+  src/graphql/graphql.ts:
+    plugins:
+      - typescript
+    config:
+      # Only generate schema types, not operations
+      skipTypename: false
+      enumsAsTypes: false
+
+# Hooks - run custom scripts during generation
+hooks:
+  # After all files are generated
+  afterAllFileWrite:
+    - npm run prettier -- --write # Format generated files with Prettier
+
+# Config options
+config:
+  # How to handle scalars
+  scalars:
+    Date: Date
+    DateTime: Date
+    JSON: unknown
+    Upload: File
+
+  # Naming convention
+  namingConvention:
+    enumValues: keep
+    typeNames: pascalCase
+    transformUnderscore: true
+
+# Skip validation if needed
+# skipDocuments: ['**/node_modules/**']
+# skipSchema: false
+
+# Strict mode (recommended for better type safety)
+strict: true
+
+# Pluralizer setting
+pluralize: true
+
+# Max file size for schema (in MB)
+# maxFileSize: 10
